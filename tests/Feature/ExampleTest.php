@@ -3,9 +3,6 @@
 namespace Tests\Feature;
 
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\WithoutMiddleware;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 class ExampleTest extends TestCase
 {
@@ -19,5 +16,13 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+    }
+
+    public function testSamplePagesRender(): void
+    {
+        $this->get('/my-profile/login')->assertOk();
+        $this->get('/my-profile/sign-up')->assertOk();
+        $this->get('/my-profile')->assertOk();
+        $this->get('/my-mentee')->assertOk();
     }
 }

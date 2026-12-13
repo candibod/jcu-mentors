@@ -15,12 +15,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::group([], function () {
+Route::group(['namespace' => 'Util'], function () {
 
-	Route::get('about', [
-		//'middleware' => 'cache.response',
-		'uses' => 'PagesController@showAboutPage'
-	]);
+	Route::get('about', function () {
+		abort(404);
+	});
 
 	Route::get('my-profile/login', [
 		//'middleware' => 'cache.response',
@@ -30,7 +29,7 @@ Route::group([], function () {
 
 	Route::get('my-profile/sign-up', [
 		//'middleware' => 'cache.response',
-		'as'   => "sample.my-profile",
+		'as'   => "sample.sign-up",
 		'uses' => 'PagesController@showSample'
 	]);
 
